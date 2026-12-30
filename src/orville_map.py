@@ -14,7 +14,7 @@ def grid(e,n):
 BEFORE,THERE='Before Orville arrived','During his time in Company M'
 # number, place, position, label side, dates, his place in it, text, sources
 STOPS=[
- (1,'The landing',xy(127.7442,26.3285),'l','April 1, 1945',BEFORE,'The 96th Division comes ashore near Sunabe. Orville was in Company M by May 1.',(2,25)),
+ (1,'The landing',xy(127.7442,26.3285),'l','April 1, 1945',BEFORE,'The 96th Division comes ashore near Sunabe. Orville was in Company M by May 1.',(2,26)),
  (2,'Kakazu Ridge',xy(127.737,26.259),'l','April 1945',BEFORE,'The easy advance ends. Kakazu Ridge guards the way to the main Japanese defenses at Shuri.',(2,4)),
  (3,'Tombstone Ridge',grid(83.0,76.9),'r','April 20–21, 1945',BEFORE,'His future battalion finishes taking Tombstone Ridge, then climbs the escarpment beyond. Heavy losses send the regiment back to rest, and replacements arrive. Orville is most likely one of them.',(16,40)),
  (4,'Dick Hill',grid(81.0,72.6),'r','May 10–31, 1945',THERE,'The battalion takes Item and Baker Hills, then fights up Dick Hill. The regiment called these weeks its most difficult fighting.',(16,)),
@@ -31,7 +31,7 @@ CSS='''
 .map-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;padding:4px 22px 22px;align-items:start}.map-body svg{display:block;width:100%;height:auto;max-height:620px;background:#dde6e3;border:1px solid #c8bdab}
 .map-pin{cursor:pointer}.map-pin circle.dot{fill:#fffdf7;stroke:#75511f;stroke-width:1.2}.map-pin .n{font:600 9.5px Inter,Arial,sans-serif;fill:#75511f;text-anchor:middle}.map-pin.on circle.dot{fill:#8c3a2b;stroke:#8c3a2b}.map-pin.on .n{fill:#fff}.map-lbl{font:600 9.5px Inter,Arial,sans-serif;fill:#222a24;paint-order:stroke;stroke:#f7f4e9;stroke-width:3;stroke-linejoin:round}.map-place{font-weight:400;fill:#5a6258}
 .map-zone{pointer-events:none}.map-far .near,.map-near .far{display:none}.map-zone{fill:#8c3a2b;fill-opacity:.2;stroke:#8c3a2b;stroke-width:.35;stroke-dasharray:1.2 .8}
-.map-card{min-height:230px}.map-card h3{margin:4px 0 6px;font-size:1.55rem}.map-card .when{font-weight:650;color:#75511f;margin:0}.map-card .phase{display:inline-block;margin:0 0 12px;padding:3px 10px;font-size:.8rem;background:#e7e2d3;color:#3f463f}.map-card .phase.there{background:#dfe7dc;color:#24452f}.map-nav{display:flex;gap:10px;margin-top:16px;align-items:center}.map-nav button{font:inherit;font-size:.9rem;padding:10px 16px;border:1px solid #9c713b;background:#fffdf7;color:#75511f;cursor:pointer}.map-nav button:disabled{opacity:.4;cursor:default}.map-nav span{font-size:.86rem;color:#5a6258}.map-note{font-size:.82rem;color:#5a6258;margin:18px 0 0}
+.map-card{min-height:230px}.map-card h3{margin:4px 0 6px;font-size:1.55rem}.map-card .when{font-weight:650;color:#75511f;margin:0}.map-card .phase{margin:0 0 10px;font-size:.88rem;font-style:italic;color:#5a6258}.map-card .phase.there{color:#24452f}.map-nav{display:flex;gap:10px;margin-top:16px;align-items:center}.map-nav button{font:inherit;font-size:.9rem;padding:10px 16px;border:1px solid #9c713b;background:#fffdf7;color:#75511f;cursor:pointer}.map-nav button:disabled{opacity:.4;cursor:default}.map-nav span{font-size:.86rem;color:#5a6258}.map-note{font-size:.82rem;color:#5a6258;margin:18px 0 0}
 @media(max-width:820px){.map-body{grid-template-columns:1fr;padding:0 14px 18px}.mapbox>summary{flex-wrap:wrap;padding:16px 14px}.mapbox>summary::after{margin-left:0}.map-card{min-height:0}}
 '''
 

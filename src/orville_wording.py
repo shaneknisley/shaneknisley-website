@@ -27,7 +27,7 @@ EDITS=[
  # timeline
  ('His personal record is shown alongside selected events in the 96th Division’s history. The distinction matters: not every engagement credited to his division can be credited to Orville individually.','His own record, alongside key events in the history of the 96th Division.'),
  (' The ship and first overseas port are not established.',''),
- ('Orville was not yet with it.','Orville was in Company M by May 1.'),
+ ('Orville was not yet with it.<a class="source" href="#s2" aria-label="Source 2">[2]</a><a class="source" href="#s3" aria-label="Source 3">[3]</a><a class="source" href="#s25" aria-label="Source 25">[25]</a>','Orville was in Company M by May 1.<a class="source" href="#s2" aria-label="Source 2">[2]</a><a class="source" href="#s3" aria-label="Source 3">[3]</a><a class="source" href="#s26" aria-label="Source 26">[26]</a>'),
  ('Lightly wounded near Ozato as Company M','Wounded near Ozato as Company M'),
  (' Orville’s location at the moment of surrender is not established.',''),
  # the morning report
