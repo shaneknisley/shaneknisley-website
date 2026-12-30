@@ -33,6 +33,12 @@ def archive_section():
     sail=scan('sailing-roster-web.webp',1100,827,'sailing-roster-1945-02.jpg',
       'Top of a February 1945 sailing list from the Fort Lawton Staging Area marked secret, with Knisley, Orville F., Pvt, on line 4',
       '<strong>February 1945: going overseas.</strong> Orville is number 4. To keep the voyage secret, the list gives the ship only as “SE 36” and the destination only as “IRON”.',page(709221688,1083))
+    ph=scan('purple-heart-orders-web.webp',1100,1430,'purple-heart-orders-1945-07-03.jpg',
+      'General Orders Number 440, Headquarters 96th Infantry Division, July 3, 1945, Award of the Purple Heart. The last of 42 names is Pfc Orville F. Knisley, 35881648, Inf, 22 Jun 45',
+      '<strong>The original order.</strong> General Orders No. 440, page 1. Orville’s is the last name on the page. National Archives, Army General Orders.',page(467276534,104))
+    phline=scan('purple-heart-entry.webp',1660,215,'purple-heart-orders-1945-07-03.jpg',
+      'Close-up of the last lines of the order: Pfc Orville F. Knisley, 35881648, Inf, 22 Jun 45',
+      '<strong>His line.</strong> “Pfc Orville F. Knisley, 35881648, Inf, 22 Jun 45.”',page(467276534,104))
     decode=''.join(row(a,b) for a,b in [
       ('“35881648 PFC 504”','His Army serial number, his rank, and his job: ammunition bearer.'),
       ('“LWA”','Lightly wounded in action.'),
@@ -61,7 +67,7 @@ def archive_section():
 </ul>
 <p class="archive-note">The report covers the whole day and gives no hour for his wound. Because it lists the two wounded men with the night infiltration, that is most likely when he was hit.</p>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
-<p>On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart to “Pfc Orville F. Knisley, 35881648, Inf,” for wounds received in action on Okinawa on June 22, 1945. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)} {link(page(467276534,104),'See the original order ↗')}</p>
+<div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
 <h3 class="subheading">Two more records that name him</h3><div class="archive-grid">{promo}{sail}</div>
 <p class="archive-note">Number 25 on the same sailing list is Private Harold R. Taylor. He and Orville had been in the same company at Camp Croft, were given new job codes on the same day, and left for the West Coast on the same orders.{s(22,46,47)}</p>
 <h3 class="subheading">Two years, traced through Army paperwork</h3>
@@ -75,7 +81,7 @@ def archive_section():
 {rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. {link(page(577905749,2140),"Read the order ↗")}{s(47)}')}
 {rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {link(page(714571409,2199),"Order heading ↗")} · {link(page(714571409,2203),"Page naming him ↗")}{s(25,28)}')}
 {rec('May 1, 1945: Company M',f'Regimental orders list him in Company M. His battalion had received 253 replacements around April 27 and 53 more by May 1. He was most likely one of them. {link(page(719524536,1594),"Read the orders ↗")}{s(26,40)}')}
-</div><p class="archive-note">Most of the 1944 records, the Purple Heart order and the unit journals were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
+</div><p class="archive-note">Most of the 1944 records and the unit journals were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
 </div></section>'''
 
 def apply_records(h):
@@ -141,7 +147,7 @@ def apply_records(h):
     rep('Identifies Orville by name and serial, rank, military occupation, casualty status and vicinity of Ozato.','Names Orville, gives his rank, job, wound status and place of casualty, and records the enemy night infiltration.')
     rep('February 1944, Chauffeur Training Class 48, object 63.','Camp Croft Special Orders No. 36, February 11, 1944, object 63. Moves chauffeur trainees, including Orville from Company D, to Company B on February 13.')
     J='Read in the National Archives’ text of the scan.'
-    new=[(38,'NARA — General Orders No. 440, 96th Infantry Division','July 3, 1945. Award of the Purple Heart. Army General Orders, object 104; '+link(page(404359442,730),'second copy')+' in the division’s operations reports, object 730. '+J,page(467276534,104)),
+    new=[(38,'NARA — General Orders No. 440, 96th Infantry Division','July 3, 1945. Award of the Purple Heart. Army General Orders, object 104; '+link(page(404359442,730),'second copy')+' in the division’s operations reports, object 730. The first copy was read from the scan shown on this page.',page(467276534,104)),
     (39,'NARA — 382nd Infantry unit journal, June 21–23, 1945','Object 409, continuing on 410. '+J,page(404397618,409)),
     (40,'NARA — 3rd Battalion, 382nd Infantry journal','June 21–22 is object 714. Replacements are recorded on objects '+link(page(404399903,671),'671')+' and '+link(page(404399903,674),'674')+'. '+J,page(404399903,714)),
     (41,'NARA — 382nd Infantry Unit Reports No. 82 and 83','June 21 and '+link(page(404399903,311),'June 22, 1945')+'. '+J,page(404399903,294)),
