@@ -33,6 +33,9 @@ def archive_section():
     sail=scan('sailing-roster-web.webp',1100,827,'sailing-roster-1945-02.jpg',
       'Top of a February 1945 sailing list from the Fort Lawton Staging Area marked secret, with Knisley, Orville F., Pvt, on line 4',
       '<strong>February 1945: going overseas.</strong> Orville is number 4. To keep the voyage secret, the list gives the ship only as “SE 36” and the destination only as “IRON”.',page(709221688,1083))
+    journal=scan('unit-journal-web.webp',1200,1550,'unit-journal-1945-06-22.jpg',
+      'Typed unit journal of the 382nd Infantry for June 22, 1945, with eight timed entries from 0010 to 1650',
+      '<strong>The regiment’s journal for June 22, 1945.</strong> The full-size scan also shows the last entries for June 21. National Archives, 96th Infantry Division operations reports.',page(404397618,409))
     ph=scan('purple-heart-orders-web.webp',1100,1430,'purple-heart-orders-1945-07-03.jpg',
       'General Orders Number 440, Headquarters 96th Infantry Division, July 3, 1945, Award of the Purple Heart. The last of 42 names is Pfc Orville F. Knisley, 35881648, Inf, 22 Jun 45',
       '<strong>The original order.</strong> General Orders No. 440, page 1. Orville’s is the last name on the page. National Archives, Army General Orders.',page(467276534,104))
@@ -47,6 +50,10 @@ def archive_section():
       ('“Place of casualty vic. Ozato Okinawa I.”','He was wounded near the village of Ozato, on Okinawa Island.'),
       ('“Dy HMG 504”','His duty was ammunition bearer for the heavy machine guns. The man listed above him was with the 81 mm mortars.'),
       ('“2 EM LWA”','Two enlisted men lightly wounded in action: Orville and Private Mallory, who stayed on duty.')])
+    jr=''.join(row(a,b) for a,b in [
+      ('0010','“A PW (WO) states that 32d Army issued order for all soldiers to infiltrate N in groups of 2 &amp; 3 dressed as civilians. They are to carry hand grenades &amp; destroy important installations on the way.”'),
+      ('1100','“After 82 days of the fiercest fighting in the Pacific, the Okinawa Campaign was declared officially over 21 June 1945.”'),
+      ('1650','“Recd quite a bit of sniper fire behind the lines, coming fr caves &amp; infiltrators that came through the lines last night.”')])
     return f'''<section class="section archive-section" id="original-records"><div class="wrap">
 <p class="eyebrow">From the National Archives</p><h2>The day he was wounded, in his company’s own words.</h2>
 <p class="section-lead">Every Army company filled in a morning report each day. This is Company M’s for June 22, 1945. It names Orville, and it says what happened: “Enemy night infiltration stopped with no change in positions. 2 EM LWA.”{s(21)}</p>
@@ -63,9 +70,13 @@ def archive_section():
 <li class="own"><span class="when">Overnight</span><p><strong>Company M stops an enemy night infiltration and holds its positions. Two of its men are wounded. One is Orville.</strong>{s(21)}</p></li>
 <li><time datetime="1945-06-22T07:00">7:00 a.m.</time><p>The regiment reports the night’s activity. The 3rd Battalion killed 29 enemy soldiers and captured 5.{s(39)}</p></li>
 <li><time datetime="1945-06-22T11:00">11:00 a.m.</time><p>Word reaches the regiment that the Okinawa campaign has been declared officially over, “after 82 days of the fiercest fighting in the Pacific.”{s(39)}</p></li>
+<li><time datetime="1945-06-22T14:30">2:30 p.m.</time><p>The regiment reports “few” casualties from gunfire near Hills 81 and 85, “probably friendly.” It does not name the men or their units.{s(39)}</p></li>
 <li><time datetime="1945-06-22T16:50">4:50 p.m.</time><p>The danger has not passed. The battalion reports sniper fire from caves, and from infiltrators who came through the lines during the night.{s(39)}</p></li>
 </ul>
 <p class="archive-note">The report covers the whole day and gives no hour for his wound. Because it lists the two wounded men with the night infiltration, that is most likely when he was hit.</p>
+<div class="archive-feature">{journal}<div class="archive-transcript"><p class="eyebrow">In the regiment’s words</p><h3>Three entries from that day</h3>
+<dl class="decode">{jr}</dl>
+<p class="small">“PW” is a prisoner of war, “fr” is from, and times use the 24-hour clock. The page uses the wartime language of 1945. It does not name Orville.{s(39)}</p></div></div>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
 <div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
 <h3 class="subheading">Two more records that name him</h3><div class="archive-grid">{promo}{sail}</div>
@@ -81,7 +92,7 @@ def archive_section():
 {rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. {link(page(577905749,2140),"Read the order ↗")}{s(47)}')}
 {rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {link(page(714571409,2199),"Order heading ↗")} · {link(page(714571409,2203),"Page naming him ↗")}{s(25,28)}')}
 {rec('May 1, 1945: Company M',f'Regimental orders list him in Company M. His battalion had received 253 replacements around April 27 and 53 more by May 1. He was most likely one of them. {link(page(719524536,1594),"Read the orders ↗")}{s(26,40)}')}
-</div><p class="archive-note">Most of the 1944 records and the unit journals were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
+</div><p class="archive-note">Most of the 1944 records and the 3rd Battalion’s journal were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
 </div></section>'''
 
 def apply_records(h):
@@ -148,7 +159,7 @@ def apply_records(h):
     rep('February 1944, Chauffeur Training Class 48, object 63.','Camp Croft Special Orders No. 36, February 11, 1944, object 63. Moves chauffeur trainees, including Orville from Company D, to Company B on February 13.')
     J='Read in the National Archives’ text of the scan.'
     new=[(38,'NARA — General Orders No. 440, 96th Infantry Division','July 3, 1945. Award of the Purple Heart. Army General Orders, object 104; '+link(page(404359442,730),'second copy')+' in the division’s operations reports, object 730. The first copy was read from the scan shown on this page.',page(467276534,104)),
-    (39,'NARA — 382nd Infantry unit journal, June 21–23, 1945','Object 409, continuing on 410. '+J,page(404397618,409)),
+    (39,'NARA — 382nd Infantry unit journal, June 21–23, 1945','Object 409, continuing on 410. The page shown here was read from the scan.',page(404397618,409)),
     (40,'NARA — 3rd Battalion, 382nd Infantry journal','June 21–22 is object 714. Replacements are recorded on objects '+link(page(404399903,671),'671')+' and '+link(page(404399903,674),'674')+'. '+J,page(404399903,714)),
     (41,'NARA — 382nd Infantry Unit Reports No. 82 and 83','June 21 and '+link(page(404399903,311),'June 22, 1945')+'. '+J,page(404399903,294)),
     (42,'NARA — Camp Croft Special Orders No. 16, January 19, 1944','Object 105. His transfer from Fort Thomas is in '+link(page(460236106,274),'Special Orders No. 12')+' of January 14. '+J,page(461328010,105)),
