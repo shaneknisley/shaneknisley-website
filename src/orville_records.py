@@ -45,6 +45,12 @@ def archive_section():
     bn22=scan('battalion-journal-june-22-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
       'Typed journal report of Headquarters, 3rd Battalion, 382nd Infantry, vicinity Aragachi, June 22, 1945, 82nd day of operations',
       '<strong>June 22, the 82nd day.</strong> “Received considerable amount of sniper fire from behind the lines both day and night.”',page(404399903,714))
+    fort=scan('fort-thomas-roster-web.webp',1100,574,'fort-thomas-roster-1944-01-05.jpg',
+      'Part of a roster of men reporting to the Fort Thomas, Kentucky reception center on January 5, 1944. Number 12, among men arriving at 11:20 a.m., reads Kinsley, Orville F., 35881648',
+      '<strong>January 5, 1944: his first day.</strong> Orville is number 12, one of the men who arrived at 11:20 a.m. The clerk typed “Kinsley,” but the serial number is his.',page(460236106,602))
+    croft=scan('camp-croft-arrival-web.webp',1100,1040,'camp-croft-arrival-1944-01-19.jpg',
+      'Part of Special Orders 16, Camp Croft, South Carolina, January 19, 1944. To Company D, 27th Infantry Training Battalion, under Truck Drivers: Knisley, Orville F., 35881648',
+      '<strong>January 18, 1944: arriving at Camp Croft.</strong> Orville is under “Truck Drivers” in the right-hand column. He came from Fort Thomas and joined Company D, 27th Infantry Training Battalion.',page(461328010,105))
     staff=scan('training-staff-list-web.webp',1100,796,'training-staff-list-1944-05-20.jpg',
       'Part of Special Orders 121, Camp Croft, South Carolina, May 20, 1944. Under Pre-Pearl Harbor Fathers, to Company C, 28th Infantry Training Battalion: Knisley, Orville F., 35881648, Pvt, 345',
       '<strong>May 20, 1944: joining the training staff.</strong> Orville is second on the list, moving to Company C, 28th Infantry Training Battalion as “Trainer Cadre Repl,” or replacement.',page(472978603,283)) if SHOW_FATHERS_LIST else ''
@@ -104,14 +110,14 @@ def archive_section():
 <div class="archive-grid">{bn21}{bn22}</div>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
 <div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
-<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{staff}{pac}{sail}{dep}{may}{promo}</div>
+<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{fort}{croft}{staff}{pac}{sail}{dep}{may}{promo}</div>
 <p class="archive-note">Eleven other men on this part of the May 1 list were promoted with Orville on June 5. Alphabetical neighbors such as Robert F. King and Harold P. Kornelson appear beside him on both pages.{s(26,29)}</p>
 <p class="archive-note">Four of those eleven, Norbert W. Kaltz, Duane G. Keetch, Gerald R. Kennell and Robert F. King, are also on Orville’s page of the March 27 transfer list. They were on the same list in March, in the same company by May 1, and promoted on the same day in June. Sol A. Kanady, number 196 on the transfer list, is two lines above Orville on the Purple Heart order.{s(25,26,29,38)}</p>
 <p class="archive-note">Number 25 on the same sailing list is Private Harold R. Taylor. He and Orville had been in the same company at Camp Croft, were given new job codes on the same day, and left for the West Coast on the same orders.{s(22,46,47)}</p>
 <h3 class="subheading">Two years, traced through Army paperwork</h3>
 <div class="archive-route" aria-label="Places named in his records"><span>Fort Thomas, Kentucky</span><span>Camp Croft, South Carolina</span><span>Fort Ord, California (ordered)</span><span>Fort Lawton, Washington</span><span>Saipan (replacement depot)</span><span>Okinawa</span><span>Camp Atterbury, Indiana</span></div>
 <div class="archive-records">
-{rec('January 1944: Fort Thomas to Camp Croft',f'He reported to Fort Thomas, Kentucky, on January 5. Orders sent him to the infantry training center at Camp Croft, South Carolina, where he joined Company D, 27th Infantry Training Battalion on January 18 as a truck driver. {link(page(460236106,602),"Arrival roster ↗")} · {link(page(461328010,105),"Camp Croft order ↗")}{s(23,42)}')}
+{rec('January 1944: Fort Thomas to Camp Croft',f'He reported to Fort Thomas, Kentucky, at 11:20 on the morning of January 5. Orders sent him to the infantry training center at Camp Croft, South Carolina, where he joined Company D, 27th Infantry Training Battalion on January 18 as a truck driver. <a href="#name-records">See both pages above ↑</a>{s(23,42)}')}
 {rec('February 1944: chauffeur training',f'On February 13 he moved to Company B with the camp’s chauffeur trainees. He had driven a light truck before the war. {link(page(462674133,63),"Read the order ↗")}{s(24)}')}
 {rec('February 27 to March 5, 1944: a week’s leave',f'He had a seven-day furlough, seven weeks after entering the Army. {link(page(462673132,976),"Leaving ↗")} · {link(page(465614627,529),"Returning ↗")}{s(43)}')}
 {rec('May 1944: assigned to the training staff',f'Camp Croft moved him to the group that replaced its training staff, in Company C, 28th Infantry Training Battalion. The order puts him{fathers}. He stayed at the camp for the rest of the year. {stafflink}{s(44)}')}
@@ -189,7 +195,7 @@ def apply_records(h):
     (39,'NARA — 382nd Infantry unit journal, June 21–23, 1945','Object 409, continuing on 410. The page shown here was read from the scan.',page(404397618,409)),
     (40,'NARA — 3rd Battalion, 382nd Infantry journal','June 21–22 is object 714. Replacements are recorded on objects '+link(page(404399903,671),'671')+' and '+link(page(404399903,674),'674')+'. The page shown here was read from the scan.',page(404399903,714)),
     (41,'NARA — 382nd Infantry Unit Reports No. 82 and 83','June 21 and '+link(page(404399903,311),'June 22, 1945')+'. '+J,page(404399903,294)),
-    (42,'NARA — Camp Croft Special Orders No. 16, January 19, 1944','Object 105. His transfer from Fort Thomas is in '+link(page(460236106,274),'Special Orders No. 12')+' of January 14. '+J,page(461328010,105)),
+    (42,'NARA — Camp Croft Special Orders No. 16, January 19, 1944','Object 105. His transfer from Fort Thomas is in '+link(page(460236106,274),'Special Orders No. 12')+' of January 14. Read from the scan shown on this page.',page(461328010,105)),
     (43,'NARA — Company B, 27th Infantry Training Battalion morning reports','February 27, 1944, and '+link(page(465614627,529),'March 5, 1944')+'. '+J,page(462673132,976)),
     (44,'NARA — Camp Croft Special Orders No. 121, May 20, 1944','Object 283. Read from the scan'+(' shown on this page.' if SHOW_FATHERS_LIST else '.'),page(472978603,283)),
     (45,'NARA — Company C, 27th Infantry Training Battalion morning reports, October 1944','October 2 and '+link(page(570997250,2156),'October 16')+'. '+J,page(570997250,2087)),
