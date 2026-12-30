@@ -51,6 +51,9 @@ def archive_section():
     croft=scan('camp-croft-arrival-web.webp',1100,1040,'camp-croft-arrival-1944-01-19.jpg',
       'Part of Special Orders 16, Camp Croft, South Carolina, January 19, 1944. To Company D, 27th Infantry Training Battalion, under Truck Drivers: Knisley, Orville F., 35881648',
       '<strong>January 18, 1944: arriving at Camp Croft.</strong> Orville is under “Truck Drivers” in the right-hand column. He came from Fort Thomas and joined Company D, 27th Infantry Training Battalion.',page(461328010,105))
+    chauf=scan('chauffeur-order-web.webp',1100,469,'chauffeur-order-1944-02-11.jpg',
+      'Part of Camp Croft Special Orders 36. Under From Company D, 27th Infantry Training Battalion, Class 48, Chauffeur Training, the third name in the right-hand column is Knisley, Orville F., 35881648',
+      '<strong>February 1944: chauffeur training.</strong> Orville is third in the right-hand column, in Class 48. The date is on the first page of the order, which is not shown here.',page(462674133,63))
     staff=scan('training-staff-list-web.webp',1100,796,'training-staff-list-1944-05-20.jpg',
       'Part of Special Orders 121, Camp Croft, South Carolina, May 20, 1944. Under Pre-Pearl Harbor Fathers, to Company C, 28th Infantry Training Battalion: Knisley, Orville F., 35881648, Pvt, 345',
       '<strong>May 20, 1944: joining the training staff.</strong> Orville is second on the list, moving to Company C, 28th Infantry Training Battalion as “Trainer Cadre Repl,” or replacement.',page(472978603,283)) if SHOW_FATHERS_LIST else ''
@@ -110,7 +113,7 @@ def archive_section():
 <div class="archive-grid">{bn21}{bn22}</div>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
 <div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
-<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{fort}{croft}{staff}{pac}{sail}{dep}{may}{promo}</div>
+<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{fort}{croft}{chauf}{staff}{pac}{sail}{dep}{may}{promo}</div>
 <p class="archive-note">Eleven other men on this part of the May 1 list were promoted with Orville on June 5. Alphabetical neighbors such as Robert F. King and Harold P. Kornelson appear beside him on both pages.{s(26,29)}</p>
 <p class="archive-note">Four of those eleven, Norbert W. Kaltz, Duane G. Keetch, Gerald R. Kennell and Robert F. King, are also on Orville’s page of the March 27 transfer list. They were on the same list in March, in the same company by May 1, and promoted on the same day in June. Sol A. Kanady, number 196 on the transfer list, is two lines above Orville on the Purple Heart order.{s(25,26,29,38)}</p>
 <p class="archive-note">Number 25 on the same sailing list is Private Harold R. Taylor. He and Orville had been in the same company at Camp Croft, were given new job codes on the same day, and left for the West Coast on the same orders.{s(22,46,47)}</p>
@@ -118,7 +121,7 @@ def archive_section():
 <div class="archive-route" aria-label="Places named in his records"><span>Fort Thomas, Kentucky</span><span>Camp Croft, South Carolina</span><span>Fort Ord, California (ordered)</span><span>Fort Lawton, Washington</span><span>Saipan (replacement depot)</span><span>Okinawa</span><span>Camp Atterbury, Indiana</span></div>
 <div class="archive-records">
 {rec('January 1944: Fort Thomas to Camp Croft',f'He reported to Fort Thomas, Kentucky, at 11:20 on the morning of January 5. Orders sent him to the infantry training center at Camp Croft, South Carolina, where he joined Company D, 27th Infantry Training Battalion on January 18 as a truck driver. <a href="#name-records">See both pages above ↑</a>{s(23,42)}')}
-{rec('February 1944: chauffeur training',f'On February 13 he moved to Company B with the camp’s chauffeur trainees. He had driven a light truck before the war. {link(page(462674133,63),"Read the order ↗")}{s(24)}')}
+{rec('February 1944: chauffeur training',f'On February 13 he moved to Company B with the camp’s chauffeur trainees, as part of Class 48. He had driven a light truck before the war. <a href="#name-records">See the order above ↑</a>{s(24)}')}
 {rec('February 27 to March 5, 1944: a week’s leave',f'He had a seven-day furlough, seven weeks after entering the Army. {link(page(462673132,976),"Leaving ↗")} · {link(page(465614627,529),"Returning ↗")}{s(43)}')}
 {rec('May 1944: assigned to the training staff',f'Camp Croft moved him to the group that replaced its training staff, in Company C, 28th Infantry Training Battalion. The order puts him{fathers}. He stayed at the camp for the rest of the year. {stafflink}{s(44)}')}
 {rec('October 1944: two weeks’ leave',f'He began a 14-day furlough on October 2 and was back on duty by October 16. {link(page(570997250,2087),"Leaving ↗")} · {link(page(570997250,2156),"Returning ↗")}{s(45)}')}
