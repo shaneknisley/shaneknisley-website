@@ -1,0 +1,8 @@
+preview/
+src/share.html
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Kept out on purpose: this repository is public
+christmas/

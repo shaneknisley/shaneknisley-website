@@ -1,0 +1,126 @@
+
+/* ---- Refresh, December 2026 ---- */
+@font-face{font-family:Inter;src:url(inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+h1,h2{text-wrap:balance}
+.hero h1{letter-spacing:-.045em}
+.icon{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* Pikes Peak behind the home hero, a low ridge behind the others */
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse 60% 46% at 34% 100%,#3d8a8a 0,#23506200 100%),radial-gradient(ellipse at 82% 18%,#234357 0,transparent 45%),linear-gradient(160deg,#0b1725 20%,#143044 100%)}
+.hero-grid{padding-block:88px 190px}
+.scene{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:330px;display:block}
+.hero-secondary,.hero-meta{color:#bfd0db}
+.page-hero{position:relative;isolation:isolate;padding-bottom:104px;overflow:hidden}
+.page-hero .scene{height:92px}
+
+/* Cards */
+.card,.project-detail{transition:transform .18s,box-shadow .18s,border-color .18s}
+@media(hover:hover){.three-col .card:hover,.capability:hover{transform:translateY(-4px);border-color:#77d8c9;box-shadow:0 24px 48px rgba(12,28,45,.13)}}
+.tile{display:grid;place-items:center;width:54px;height:54px;border-radius:13px;margin-bottom:20px;background:#dff3ee;color:#0f766e}
+.tile.gold{background:#f6ecdc;color:#8a6426}.tile.blue{background:#e2ecf4;color:#2f5b7c}
+.tile .icon{width:28px;height:28px}
+.art{display:block;width:100%;padding:14px;background:radial-gradient(ellipse at 70% 10%,#2a566a,transparent 70%),#0f2234}
+.project-preview .card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.project-preview .art{height:158px;flex:none;border-bottom:1px solid #365365}
+.project-preview .card-body{padding:24px 26px 26px;flex:1;min-height:0}
+.project-detail{grid-template-columns:220px minmax(0,1.05fr) minmax(0,1fr);padding:0 30px 0 0;overflow:hidden}
+.project-detail .art{height:100%;min-height:230px}
+.project-title,.project-notes{margin-block:30px}
+
+/* Layers of a secure workload */
+.layers{background:#122439;color:#f1f7f9;border-radius:20px;padding:clamp(22px,3.4vw,42px);box-shadow:0 24px 60px rgba(12,28,45,.2)}
+.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.stops:before{content:'';position:absolute;top:31px;left:10%;right:10%;height:3px;border-radius:2px;background:linear-gradient(90deg,#77d8c9 var(--at,0%),#38546a var(--at,0%))}
+.stop{position:relative;border:0;background:none;color:#b9cbd7;cursor:pointer;padding:0 4px;display:grid;justify-items:center;gap:12px;font-size:.95rem;font-weight:700}
+.stop i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#1c364b;border:2px solid #45647a;transition:background .2s,border-color .2s,color .2s}
+.stop.past i{border-color:#77d8c9;color:#77d8c9}
+.stop[aria-selected=true]{color:#fff}.stop[aria-selected=true] i{background:#77d8c9;border-color:#77d8c9;color:#092e34}
+.stop:hover i{border-color:#77d8c9}
+.layer{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px 48px;margin-top:34px;padding-top:32px;border-top:1px solid #365365}
+.layer[hidden]{display:none}
+.layer h3{font-size:1.65rem;margin-bottom:12px}.layer p{color:#bfd0db;line-height:1.7}
+.layer .chips{margin-bottom:0}.layer .chip{background:#273f50;color:#bbebdc;font-size:.82rem;padding:5px 10px}
+.asks{align-self:start}.asks strong{display:block;color:#e7cfa7;font-size:.95rem;margin-bottom:8px}
+.asks p{font-size:1.25rem;line-height:1.45;color:#fff;font-weight:600}
+
+/* Career timeline */
+.timeline{position:relative;padding-left:38px}
+.timeline:before{content:'';position:absolute;left:8px;top:32px;bottom:60px;width:3px;border-radius:2px;background:linear-gradient(#77d8c9,#3b5a70)}
+.timeline article{position:relative}.timeline article:first-child{border-top:0}
+.timeline article:before{content:'';position:absolute;left:-37px;top:27px;width:17px;height:17px;border-radius:50%;background:#122439;border:4px solid #77d8c9}
+.timeline article:first-child:before{background:#77d8c9;box-shadow:0 0 0 6px #77d8c933}
+
+/* LinkedIn */
+.nav-linkedin{color:#f3f7f9;text-decoration:none;font-size:.88rem;font-weight:750;min-height:44px;padding:0 13px;border:1px solid #58717e;border-radius:7px;margin-right:-16px}
+.nav-linkedin:hover{border-color:var(--aqua);color:var(--aqua)}
+.linkedin{display:inline-flex;align-items:center;gap:8px}
+.linkedin svg{width:18px;height:18px;fill:currentColor;flex:none}
+.profiles{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px}
+
+/* Logo, on white so the navy letters show on the dark bars */
+.logo{display:block;flex:none;width:56px;height:56px;padding:4px;border-radius:10px;background:#fff}
+
+/* Published article */
+.feature{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:#122439;color:#f1f7f9;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(12,28,45,.2)}
+.feature-text{padding:clamp(24px,3.4vw,44px)}
+.feature-source{color:#e7cfa7;font-size:.92rem;font-weight:700;margin-bottom:14px}
+.feature h3{font-size:clamp(1.45rem,2.3vw,1.95rem);margin-bottom:16px;text-wrap:balance}
+.feature-text p:not(.feature-source){color:#bfd0db;line-height:1.7}
+.feature .button{margin-top:26px}
+.feature-data{display:grid;align-content:center;gap:26px;padding:clamp(24px,3.4vw,44px);background:radial-gradient(ellipse at 80% 0,#2f6472,transparent 75%),#1a3a4d}
+.feature-title{font-weight:700;color:#dcebee}
+.meter p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:9px;color:#c9dae1}
+.meter strong{white-space:nowrap;font-size:1.5rem;letter-spacing:-.03em;color:#fff}.meter.new strong{font-size:2.1rem;color:var(--aqua)}
+.meter div{position:relative;height:16px;border-radius:8px;background:#0f2536;overflow:hidden}
+.meter i{position:absolute;inset-block:0;background:#7f9fb1}.meter i.range{background:repeating-linear-gradient(115deg,#7f9fb1 0 4px,#456577 4px 8px)}.meter.new i{background:var(--aqua)}
+.resume-content article h3 a,.resume-content li a{color:#126e64}
+
+/* Certification badges */
+.badge-band{background:#fff;border-bottom:1px solid var(--line);padding-block:38px 42px}
+.badge-band h2{font-size:1.3rem;letter-spacing:-.02em;text-align:center;margin-bottom:26px}
+.badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:space-evenly;align-items:center;gap:24px}
+.badges img{display:block;height:138px;width:auto}
+
+/* Degrees */
+.badge-band .degrees-title{margin-top:40px;padding-top:34px;border-top:1px solid var(--line)}
+.badges a{display:block;border-radius:10px;transition:transform .18s}
+@media(hover:hover){.badges a:hover{transform:translateY(-4px)}}
+#education,#certifications{scroll-margin-top:70px}
+.degrees{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.degree{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.degree img{display:block;height:200px;width:auto}
+.degree h3{margin-bottom:6px}
+.degree .honors{color:#8a6426;font-weight:700;font-size:.95rem;margin-bottom:10px}
+.degree .text-link{margin-top:14px;display:inline-block}
+.degree .text-link span{margin-left:6px}
+.dark-section .degree{background:#fff;color:var(--ink);border-color:transparent}.dark-section .degree p:not(.honors){color:var(--muted)}.dark-section .degree h3{color:var(--ink)}.dark-section .degree .honors{color:#8a6426}
+.dark-section .degree .text-link{color:#126e64}
+.cert img{height:auto;width:146px}
+
+/* Military training */
+#military{scroll-margin-top:70px}
+.military{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px;text-align:center}
+.military img{display:block;width:min(100%,230px);height:auto;margin:0 auto 20px}
+.military h3{font-size:1.15rem;line-height:1.35;color:#fff;text-wrap:balance;margin-bottom:6px}
+.dark-section .military p{color:#e7cfa7;font-weight:700}
+.dark-section .military-note{margin-top:44px;padding-top:22px;border-top:1px solid #365365;font-size:.92rem;line-height:1.6}
+
+/* Family memorial */
+.family{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:center;background:#24332a}
+.family img{display:block;width:100%;height:100%;object-fit:cover}
+.family h2{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:18px;color:#fff}
+.family .feature-text p:not(.feature-source){color:#d5dccf}
+
+@media(max-width:1065px){.nav-linkedin{margin-right:0}.nav-linkedin span{display:none}.linkedin.nav-linkedin svg{width:21px;height:21px}.project-detail{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding:0 24px 26px;gap:26px 28px}.project-detail .art{grid-column:1/-1;height:150px;min-height:0;width:calc(100% + 48px);margin-inline:-24px;max-width:none}.project-title,.project-notes{margin:0}}
+@media(max-width:760px){.logo{width:48px;height:48px;padding:3px}.feature{grid-template-columns:minmax(0,1fr)}.nav-linkedin{order:1;margin:0 9px 0 auto;padding:0 11px}.nav-toggle{order:2;min-height:44px}.nav{order:3}.badges{justify-content:center;gap:18px 14px}.badges img{height:108px}.hero-grid{padding-block:52px 180px}.scene{height:184px;width:128%}.page-hero .scene{width:100%}.footer-bottom [data-year]{display:inline;margin:0}.page-hero{padding-bottom:84px}.page-hero .scene{height:64px}
+.project-detail{grid-template-columns:minmax(0,1fr)}
+.stop{font-size:.78rem;gap:9px;letter-spacing:-.02em}.stop i{width:46px;height:46px}.stop i .icon{width:21px;height:21px}.stops:before{top:22px}
+.layer{grid-template-columns:minmax(0,1fr);margin-top:24px;padding-top:24px}
+.timeline{padding-left:38px}.timeline article:before{left:-37px}}
+@media print{.scene,.art{display:none!important}.page-hero{padding-bottom:12px}}
+@media(max-width:400px){.nav-wrap .wordmark{gap:9px}.nav-wrap .wordmark-text small{display:none}}
+@media(max-width:375px){.nav-wrap .logo{width:40px;height:40px}.nav-wrap .wordmark{gap:7px}.nav-wrap .wordmark-text{font-size:.72rem;letter-spacing:.04em}.nav-linkedin{margin-right:6px;padding:0 9px}}
+@media(max-width:1065px){.degree{gap:20px}.degree img{height:150px}.degree.cert img{height:auto;width:112px}}
+@media(max-width:760px){.degree-row{display:grid;grid-template-columns:auto auto;gap:22px 40px}.badges.degree-row img{height:132px}.degrees{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.degree{gap:16px;align-items:start}.degree img{height:128px}.degree.cert img{width:88px}.degree h3{font-size:1.25rem}}
+@media(max-width:640px){.military{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.military img{margin-bottom:14px}.military h3{font-size:1rem}}
