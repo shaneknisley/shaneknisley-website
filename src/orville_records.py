@@ -36,6 +36,12 @@ def archive_section():
     journal=scan('unit-journal-web.webp',1200,1550,'unit-journal-1945-06-22.jpg',
       'Typed unit journal of the 382nd Infantry for June 22, 1945, with eight timed entries from 0010 to 1650',
       '<strong>The regiment’s journal for June 22, 1945.</strong> The full-size scan also shows the last entries for June 21. National Archives, 96th Infantry Division operations reports.',page(404397618,409))
+    bn21=scan('battalion-journal-june-21-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
+      'Typed journal report of Headquarters, 3rd Battalion, 382nd Infantry, vicinity Aragachi, June 21, 1945, 81st day of operations',
+      '<strong>June 21, the 81st day.</strong> “There were considerable infiltration attempts during the night. Received sniper fire from flanks and in Aragachi.”',page(404399903,714))
+    bn22=scan('battalion-journal-june-22-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
+      'Typed journal report of Headquarters, 3rd Battalion, 382nd Infantry, vicinity Aragachi, June 22, 1945, 82nd day of operations',
+      '<strong>June 22, the 82nd day.</strong> “Received considerable amount of sniper fire from behind the lines both day and night.”',page(404399903,714))
     ph=scan('purple-heart-orders-web.webp',1100,1430,'purple-heart-orders-1945-07-03.jpg',
       'General Orders Number 440, Headquarters 96th Infantry Division, July 3, 1945, Award of the Purple Heart. The last of 42 names is Pfc Orville F. Knisley, 35881648, Inf, 22 Jun 45',
       '<strong>The original order.</strong> General Orders No. 440, page 1. Orville’s is the last name on the page. National Archives, Army General Orders.',page(467276534,104))
@@ -65,7 +71,7 @@ def archive_section():
 <h3 class="subheading" id="that-night">The night of June 21–22</h3>
 <p>His regiment and battalion kept their own journals. Read beside the morning report, they show what Company M was facing.</p>
 <ul class="night">
-<li><span class="when">June 21, daytime</span><p>The 3rd Battalion clears out bypassed positions near Aragachi and closes 86 caves. Enemy soldiers had already tried to slip through its lines the night before.{s(40,41)}</p></li>
+<li><span class="when">June 21, daytime</span><p>The 3rd Battalion clears out bypassed positions near Aragachi and closes more than 80 caves. Enemy soldiers had already tried to slip through its lines the night before.{s(39,40,41)}</p></li>
 <li><time datetime="1945-06-22T00:10">12:10 a.m.</time><p>Division headquarters sends a warning. A prisoner says Japanese soldiers have been ordered to slip north through American lines in twos and threes, dressed as civilians and carrying grenades.{s(39)}</p></li>
 <li class="own"><span class="when">Overnight</span><p><strong>Company M stops an enemy night infiltration and holds its positions. Two of its men are wounded. One is Orville.</strong>{s(21)}</p></li>
 <li><time datetime="1945-06-22T07:00">7:00 a.m.</time><p>The regiment reports the night’s activity. The 3rd Battalion killed 29 enemy soldiers and captured 5.{s(39)}</p></li>
@@ -77,6 +83,8 @@ def archive_section():
 <div class="archive-feature">{journal}<div class="archive-transcript"><p class="eyebrow">In the regiment’s words</p><h3>Three entries from that day</h3>
 <dl class="decode">{jr}</dl>
 <p class="small">“PW” is a prisoner of war, “fr” is from, and times use the 24-hour clock. The page uses the wartime language of 1945. It does not name Orville.{s(39)}</p></div></div>
+<p style="margin-top:44px">Orville’s own battalion, the 3rd, filed a report every evening. These two cover the day before he was wounded and the day it happened, each running from 6 p.m. to 6 p.m. On June 22 the battalion rated its morale and combat efficiency “excellent.”{s(40)}</p>
+<div class="archive-grid">{bn21}{bn22}</div>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
 <div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
 <h3 class="subheading">Two more records that name him</h3><div class="archive-grid">{promo}{sail}</div>
@@ -92,7 +100,7 @@ def archive_section():
 {rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. {link(page(577905749,2140),"Read the order ↗")}{s(47)}')}
 {rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {link(page(714571409,2199),"Order heading ↗")} · {link(page(714571409,2203),"Page naming him ↗")}{s(25,28)}')}
 {rec('May 1, 1945: Company M',f'Regimental orders list him in Company M. His battalion had received 253 replacements around April 27 and 53 more by May 1. He was most likely one of them. {link(page(719524536,1594),"Read the orders ↗")}{s(26,40)}')}
-</div><p class="archive-note">Most of the 1944 records and the 3rd Battalion’s journal were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
+</div><p class="archive-note">Most of the 1944 records and some unit reports were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
 </div></section>'''
 
 def apply_records(h):
@@ -160,7 +168,7 @@ def apply_records(h):
     J='Read in the National Archives’ text of the scan.'
     new=[(38,'NARA — General Orders No. 440, 96th Infantry Division','July 3, 1945. Award of the Purple Heart. Army General Orders, object 104; '+link(page(404359442,730),'second copy')+' in the division’s operations reports, object 730. The first copy was read from the scan shown on this page.',page(467276534,104)),
     (39,'NARA — 382nd Infantry unit journal, June 21–23, 1945','Object 409, continuing on 410. The page shown here was read from the scan.',page(404397618,409)),
-    (40,'NARA — 3rd Battalion, 382nd Infantry journal','June 21–22 is object 714. Replacements are recorded on objects '+link(page(404399903,671),'671')+' and '+link(page(404399903,674),'674')+'. '+J,page(404399903,714)),
+    (40,'NARA — 3rd Battalion, 382nd Infantry journal','June 21–22 is object 714. Replacements are recorded on objects '+link(page(404399903,671),'671')+' and '+link(page(404399903,674),'674')+'. The page shown here was read from the scan.',page(404399903,714)),
     (41,'NARA — 382nd Infantry Unit Reports No. 82 and 83','June 21 and '+link(page(404399903,311),'June 22, 1945')+'. '+J,page(404399903,294)),
     (42,'NARA — Camp Croft Special Orders No. 16, January 19, 1944','Object 105. His transfer from Fort Thomas is in '+link(page(460236106,274),'Special Orders No. 12')+' of January 14. '+J,page(461328010,105)),
     (43,'NARA — Company B, 27th Infantry Training Battalion morning reports','February 27, 1944, and '+link(page(465614627,529),'March 5, 1944')+'. '+J,page(462673132,976)),
