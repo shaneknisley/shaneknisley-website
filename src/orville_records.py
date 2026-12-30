@@ -16,7 +16,7 @@ CSS='''
 .report-entry{margin:30px 0 0}.archive-feature{margin-top:30px}.archive-scan img{height:auto;max-height:none}.archive-grid .archive-scan img{height:auto;max-height:none}.archive-grid{align-items:start}
 .archive-transcript .decode div{grid-template-columns:minmax(110px,1fr) 1.5fr}.archive-transcript .decode dt{text-transform:none;letter-spacing:0;font-size:.88rem}
 .night{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid #c8bdab}.night li{display:grid;grid-template-columns:210px 1fr;gap:6px 26px;padding:16px 0;border-bottom:1px solid #c8bdab}.night time,.night .when{font-weight:700;font-size:.92rem}.night p{margin:0;font-size:.97rem}.night .own{background:#f7f2e5;box-shadow:0 0 0 14px #f7f2e5;margin:14px 0;border-bottom:0}
-.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:24px;align-items:start;margin-top:26px}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start;margin-top:26px}
 .archive-section .subheading{margin-top:52px}.archive-section .subheading+p{max-width:950px}
 @media(max-width:730px){.night li{grid-template-columns:1fr}.archive-transcript .decode div{grid-template-columns:1fr;gap:2px}.archive-scan img{max-height:none}}
 '''
@@ -43,6 +43,9 @@ def archive_section():
     bn22=scan('battalion-journal-june-22-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
       'Typed journal report of Headquarters, 3rd Battalion, 382nd Infantry, vicinity Aragachi, June 22, 1945, 82nd day of operations',
       '<strong>June 22, the 82nd day.</strong> “Received considerable amount of sniper fire from behind the lines both day and night.”',page(404399903,714))
+    dep=scan('transfer-list-web.webp',1100,1424,'transfer-list-1945-03-27.jpg',
+      'Page 5 of Transfer List 7, a typed list of privates numbered 194 to 241. The last line reads 241, Knisely, Orville F, 35881648, 345',
+      '<strong>March 27, 1945: waiting for a unit.</strong> Orville is number 241, on the last line. His surname is misspelled “Knisely,” but the serial number is his.',page(714571409,2203))
     may=scan('company-m-orders-web.webp',1100,800,'company-m-orders-1945-05-01.jpg',
       'Part of Special Orders 32, Headquarters 382nd Infantry, May 1, 1945. Under Company M continued, all in grade of private: Knisley, Orville F, 35881648, 345, 345',
       '<strong>May 1, 1945: Company M.</strong> The earliest record found so far that places him in the company. Orville is second from the bottom of the Company M list.',page(719524536,1594))
@@ -91,8 +94,9 @@ def archive_section():
 <div class="archive-grid">{bn21}{bn22}</div>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
 <div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
-<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{sail}{may}{promo}</div>
+<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{sail}{dep}{may}{promo}</div>
 <p class="archive-note">Eleven other men on this part of the May 1 list were promoted with Orville on June 5. Alphabetical neighbors such as Robert F. King and Harold P. Kornelson appear beside him on both pages.{s(26,29)}</p>
+<p class="archive-note">Four of those eleven, Norbert W. Kaltz, Duane G. Keetch, Gerald R. Kennell and Robert F. King, are also on Orville’s page of the March 27 transfer list. They were on the same list in March, in the same company by May 1, and promoted on the same day in June. Sol A. Kanady, number 196 on the transfer list, is two lines above Orville on the Purple Heart order.{s(25,26,29,38)}</p>
 <p class="archive-note">Number 25 on the same sailing list is Private Harold R. Taylor. He and Orville had been in the same company at Camp Croft, were given new job codes on the same day, and left for the West Coast on the same orders.{s(22,46,47)}</p>
 <h3 class="subheading">Two years, traced through Army paperwork</h3>
 <div class="archive-route" aria-label="Places named in his records"><span>Fort Thomas, Kentucky</span><span>Camp Croft, South Carolina</span><span>Fort Ord, California (ordered)</span><span>Fort Lawton, Washington</span><span>Saipan (replacement depot)</span><span>Okinawa</span><span>Camp Atterbury, Indiana</span></div>
@@ -103,7 +107,7 @@ def archive_section():
 {rec('May 1944: assigned to the training staff',f'Camp Croft moved him to the group that replaced its training staff, on a list headed “Pre-Pearl Harbor Fathers.” That was the wartime term for men who already had children when the country entered the war. He stayed at the camp for the rest of the year. {link(page(472978603,283),"Read the order ↗")}{s(44)}')}
 {rec('October 1944: two weeks’ leave',f'He began a 14-day furlough on October 2 and was back on duty by October 16. {link(page(570997250,2087),"Leaving ↗")} · {link(page(570997250,2156),"Returning ↗")}{s(45)}')}
 {rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. {link(page(577905749,2140),"Read the order ↗")}{s(47)}')}
-{rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {link(page(714571409,2199),"Order heading ↗")} · {link(page(714571409,2203),"Page naming him ↗")}{s(25,28)}')}
+{rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {link(page(714571409,2199),"Order heading ↗")} · <a href="#name-records">See the page naming him ↑</a>{s(25,28)}')}
 {rec('May 1, 1945: Company M',f'Regimental orders list him in Company M. His battalion had received 253 replacements around April 27 and 53 more by May 1. He was most likely one of them. {'<a href="#name-records">See the page above ↑</a>'}{s(26,40)}')}
 </div><p class="archive-note">Most of the 1944 records and some unit reports were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
 </div></section>'''
