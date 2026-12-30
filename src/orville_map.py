@@ -14,7 +14,7 @@ def grid(e,n):
 BEFORE,THERE='Before Orville arrived','During his time in Company M'
 # number, place, position, label side, dates, his place in it, text, sources
 STOPS=[
- (1,'The landing',xy(127.7442,26.3285),'l','April 1, 1945',BEFORE,'The 96th Division comes ashore near Sunabe. Orville is still in the replacement system.',(2,25)),
+ (1,'The landing',xy(127.7442,26.3285),'l','April 1, 1945',BEFORE,'The 96th Division comes ashore near Sunabe. Orville was in Company M by May 1.',(2,25)),
  (2,'Kakazu Ridge',xy(127.737,26.259),'l','April 1945',BEFORE,'The easy advance ends. Kakazu Ridge guards the way to the main Japanese defenses at Shuri.',(2,4)),
  (3,'Tombstone Ridge',grid(83.0,76.9),'r','April 20–21, 1945',BEFORE,'His future battalion finishes taking Tombstone Ridge, then climbs the escarpment beyond. Heavy losses send the regiment back to rest, and replacements arrive. Orville is most likely one of them.',(16,40)),
  (4,'Dick Hill',grid(81.0,72.6),'r','May 10–31, 1945',THERE,'The battalion takes Item and Baker Hills, then fights up Dick Hill. The regiment called these weeks its most difficult fighting.',(16,)),
@@ -22,7 +22,7 @@ STOPS=[
  (6,'Yuza-Dake and Yaeju-Dake',xy(127.7135,26.1300),'t','June 10–17, 1945',THERE,'The division breaks the last organized Japanese defenses in its area.',(2,3)),
  (7,'Ozato',grid(76.3,61.0),'l','June 16, 1945',THERE,'His battalion returns to the line here and fights south through caves and pillboxes.',(16,)),
  (8,'Aragachi',grid(76.1,60.0),'r','June 20–21, 1945',THERE,'The regiment takes the village. The 3rd Battalion sets up a defensive perimeter just to the south.',(16,17)),
- (9,'Where he was wounded',grid(76.2,60.5),'z','June 22, 1945',THERE,'Company M stops an enemy night infiltration, and Orville is lightly wounded. The report says “vicinity Ozato.” The shaded area shows the ground his battalion held around Ozato and Aragachi. The exact spot is not known.',(21,40)),
+ (9,'Where he was wounded',grid(76.2,60.5),'z','June 22, 1945',THERE,'Company M stops an enemy night infiltration, and Orville is wounded. The report says “vicinity Ozato.” The shaded area shows the ground his battalion held around Ozato and Aragachi. The exact spot is not known.',(21,40)),
 ]
 
 CSS='''
@@ -63,5 +63,5 @@ def section(cite):
 <div class="map-body"><svg class="map-far" viewBox="0 0 460 480" role="group" aria-label="Map of southern Okinawa with nine numbered stops"><path d="{COAST}" fill="#efe9d7" stroke="#a99b78" stroke-width=".7" vector-effect="non-scaling-stroke"/>{places}{pins}</svg>
 <div><div class="map-card" aria-live="polite"><p class="when">{f[4]}</p><h3>{f[1]}</h3><p class="phase">{f[5]}</p><p class="map-text">{f[6]}{cite(*f[7])}</p></div>
 <div class="map-nav"><button type="button">← Back</button><button type="button">Next →</button><span class="map-count">1 of 9</span></div>
-<p class="map-note">Villages and hills are placed from grid references in the regiment’s journals and published coordinates, so they are approximate.{cite(39,40)} The map shows his division, regiment and battalion, not Orville’s own movements. Coastline © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, simplified.</p></div></div>
+<p class="map-note">Villages and hills are placed from grid references in the regiment’s journals and published coordinates, so they are approximate.{cite(39,40)} The map follows his division, regiment and battalion. Coastline © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, simplified.</p></div></div>
 <script type="application/json" id="map-stops">{stops}</script></details>'''

@@ -126,4 +126,5 @@ def apply_archival(h):
     ]
     before('</ol>', ''.join(src(*x) for x in extra))
     from orville_records import apply_records
-    return apply_records(h)
+    from orville_wording import apply_wording
+    return apply_wording(apply_records(h))
