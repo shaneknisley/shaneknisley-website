@@ -43,9 +43,12 @@ def archive_section():
     bn22=scan('battalion-journal-june-22-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
       'Typed journal report of Headquarters, 3rd Battalion, 382nd Infantry, vicinity Aragachi, June 22, 1945, 82nd day of operations',
       '<strong>June 22, the 82nd day.</strong> “Received considerable amount of sniper fire from behind the lines both day and night.”',page(404399903,714))
+    pac=scan('pacific-orders-web.webp',1100,975,'pacific-orders-1944-12-21.jpg',
+      'Part of Special Orders 305, Infantry Replacement Training Center, Camp Croft, South Carolina, December 21, 1944. Line 15 reads Knisely, Orville F., 35881648, Pvt, C 27, 11 days delay, report 8 Jan 45',
+      '<strong>December 21, 1944: orders for the Pacific.</strong> Orville is number 15, with 11 days’ leave before he had to be at Fort Ord. Harold R. Taylor is next, at 16. The long diagonal lines are pencil marks across the whole page.',page(577905749,2140))
     dep=scan('transfer-list-web.webp',1100,1424,'transfer-list-1945-03-27.jpg',
       'Page 5 of Transfer List 7, a typed list of privates numbered 194 to 241. The last line reads 241, Knisely, Orville F, 35881648, 345',
-      '<strong>March 27, 1945: waiting for a unit.</strong> Orville is number 241, on the last line. His surname is misspelled “Knisely,” but the serial number is his.',page(714571409,2203))
+      '<strong>March 27, 1945: waiting for a unit.</strong> Orville is number 241, on the last line. His surname is misspelled “Knisely,” but the serial number is his. The date and depot come from the list’s heading page, which is not shown here.',page(714571409,2203))
     may=scan('company-m-orders-web.webp',1100,800,'company-m-orders-1945-05-01.jpg',
       'Part of Special Orders 32, Headquarters 382nd Infantry, May 1, 1945. Under Company M continued, all in grade of private: Knisley, Orville F, 35881648, 345, 345',
       '<strong>May 1, 1945: Company M.</strong> The earliest record found so far that places him in the company. Orville is second from the bottom of the Company M list.',page(719524536,1594))
@@ -94,7 +97,7 @@ def archive_section():
 <div class="archive-grid">{bn21}{bn22}</div>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
 <div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
-<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{sail}{dep}{may}{promo}</div>
+<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{pac}{sail}{dep}{may}{promo}</div>
 <p class="archive-note">Eleven other men on this part of the May 1 list were promoted with Orville on June 5. Alphabetical neighbors such as Robert F. King and Harold P. Kornelson appear beside him on both pages.{s(26,29)}</p>
 <p class="archive-note">Four of those eleven, Norbert W. Kaltz, Duane G. Keetch, Gerald R. Kennell and Robert F. King, are also on Orville’s page of the March 27 transfer list. They were on the same list in March, in the same company by May 1, and promoted on the same day in June. Sol A. Kanady, number 196 on the transfer list, is two lines above Orville on the Purple Heart order.{s(25,26,29,38)}</p>
 <p class="archive-note">Number 25 on the same sailing list is Private Harold R. Taylor. He and Orville had been in the same company at Camp Croft, were given new job codes on the same day, and left for the West Coast on the same orders.{s(22,46,47)}</p>
@@ -106,7 +109,7 @@ def archive_section():
 {rec('February 27 to March 5, 1944: a week’s leave',f'He had a seven-day furlough, seven weeks after entering the Army. {link(page(462673132,976),"Leaving ↗")} · {link(page(465614627,529),"Returning ↗")}{s(43)}')}
 {rec('May 1944: assigned to the training staff',f'Camp Croft moved him to the group that replaced its training staff, on a list headed “Pre-Pearl Harbor Fathers.” That was the wartime term for men who already had children when the country entered the war. He stayed at the camp for the rest of the year. {link(page(472978603,283),"Read the order ↗")}{s(44)}')}
 {rec('October 1944: two weeks’ leave',f'He began a 14-day furlough on October 2 and was back on duty by October 16. {link(page(570997250,2087),"Leaving ↗")} · {link(page(570997250,2156),"Returning ↗")}{s(45)}')}
-{rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. {link(page(577905749,2140),"Read the order ↗")}{s(47)}')}
+{rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. <a href="#name-records">See the order above ↑</a>{s(47)}')}
 {rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {link(page(714571409,2199),"Order heading ↗")} · <a href="#name-records">See the page naming him ↑</a>{s(25,28)}')}
 {rec('May 1, 1945: Company M',f'Regimental orders list him in Company M. His battalion had received 253 replacements around April 27 and 53 more by May 1. He was most likely one of them. {'<a href="#name-records">See the page above ↑</a>'}{s(26,40)}')}
 </div><p class="archive-note">Most of the 1944 records and some unit reports were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
@@ -184,7 +187,7 @@ def apply_records(h):
     (44,'NARA — Camp Croft Special Orders No. 121, May 20, 1944','Object 283. '+J,page(472978603,283)),
     (45,'NARA — Company C, 27th Infantry Training Battalion morning reports, October 1944','October 2 and '+link(page(570997250,2156),'October 16')+'. '+J,page(570997250,2087)),
     (46,'NARA — Company C, 27th Infantry Training Battalion morning report, December 5, 1944','New job codes for Orville and Harold R. Taylor. '+J,page(577905749,405)),
-    (47,'NARA — Camp Croft Special Orders No. 305, December 21, 1944','Paragraph 6. Carried out in the '+link(page(577905749,426),'December 22 morning report')+'. '+J,page(577905749,2140)),
+    (47,'NARA — Camp Croft Special Orders No. 305, December 21, 1944','Paragraph 6. Carried out in the '+link(page(577905749,426),'December 22 morning report')+'. The order was read from the scan shown on this page.',page(577905749,2140)),
     (48,'NARA — Clifford F. Knisley, morning reports','Transfer to the 10th Light Division, October 4, 1943; '+link(page(473580020,702),'promotion, May 30, 1944')+'. Matched by serial number. '+J,page(453046721,952)),
     (49,'NARA — Wesley H. Knisley, 728th Railway Operating Battalion','January 1943 record of assignment; '+link(page(469563401,858),'Company A morning report, England, April 27, 1944')+'. Matched by serial number. '+J,page(439746256,19)),
     (50,'NARA — Edwin E. Knisley, 358th Infantry','Company C, June 12, 1944, continued on '+link(page(478565294,442),'object 442')+'; '+link(page(477620330,169),'28th General Hospital, June 16')+'; '+link(page(566969396,2181),'return to duty')+'; '+link(page(483356036,183),'Combat Infantryman Badge order')+'; '+link(page(460758388,704),'arrival at Fort Dix, January 15, 1944')+'. Matched by serial number. '+J,page(478565294,441)),
