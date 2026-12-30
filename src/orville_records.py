@@ -1,6 +1,6 @@
 """Orville's Army records: the morning report exhibit, and what the National Archives' own text of its
 digitized reels adds (searched December 2026 by service number). Applied after orville_updates.EDITS."""
-import re
+import re,html
 # The May 1944 staff list is headed "Pre-Pearl Harbor Fathers". Set to False to take the scan and every mention of that off the page.
 SHOW_FATHERS_LIST=True
 NARA='https://catalog.archives.gov/id/'
@@ -14,14 +14,31 @@ def rec(h,p): return f'<article><h3>{h}</h3><p>{p}</p></article>\n'
 def scan(show,w,ht,full,alt,caption,url):
     return f'''<figure class="archive-scan"><a class="scan-link" href="assets/orville/{full}" target="_blank" rel="noopener"><img src="assets/orville/{show}" width="{w}" height="{ht}" loading="lazy" decoding="async" alt="{alt}"></a><figcaption>{caption}<br><a class="archive-action" href="assets/orville/{full}" target="_blank" rel="noopener">Open the full-size scan ↗</a><a class="archive-action" href="{url}" target="_blank" rel="noopener">National Archives record ↗</a></figcaption></figure>'''
 
+def doc(label,show,w,ht,full,alt,caption,url):
+    """A document kept off the page: hovering over the link shows it, and a click or tap opens it."""
+    e=html.escape
+    return f'<a class="doc" href="assets/orville/{full}" target="_blank" rel="noopener" data-img="assets/orville/{show}" data-w="{w}" data-h="{ht}" data-alt="{e(alt)}" data-cap="{e(caption)}" data-nara="{e(url)}">{label}</a>'
+
 CSS='''
 .report-entry{margin:30px 0 0}.archive-feature{margin-top:30px}.archive-scan img{height:auto;max-height:none}.archive-grid .archive-scan img{height:auto;max-height:none}.archive-grid{align-items:start}
 .archive-transcript .decode div{grid-template-columns:minmax(110px,1fr) 1.5fr}.archive-transcript .decode dt{text-transform:none;letter-spacing:0;font-size:.88rem}
 .night{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid #c8bdab}.night li{display:grid;grid-template-columns:210px 1fr;gap:6px 26px;padding:16px 0;border-bottom:1px solid #c8bdab}.night time,.night .when{font-weight:700;font-size:.92rem}.night p{margin:0;font-size:.97rem}.night .own{background:#f7f2e5;box-shadow:0 0 0 14px #f7f2e5;margin:14px 0;border-bottom:0}
-.doc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start;margin-top:26px}
 .archive-section .subheading{margin-top:52px}.archive-section .subheading+p{max-width:950px}
+.doc{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;margin:4px 8px 4px 0;border:1px solid #b99a6b;background:#fffdf7;color:#75511f;font-size:.88rem;font-weight:650;text-decoration:none;line-height:1.3}.doc::before{content:"";width:11px;height:14px;border:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) 50% 35%/5px 1.5px no-repeat,linear-gradient(currentColor,currentColor) 50% 70%/5px 1.5px no-repeat;flex:none}.doc:hover,.doc:focus-visible{background:#75511f;color:#fff}.docs{margin:14px 0 0}
+.doc-peek{position:fixed;z-index:60;width:min(520px,44vw);padding:10px;background:#fffdf7;border:1px solid #9c713b;box-shadow:0 14px 40px rgba(23,37,30,.35);pointer-events:none}.doc-peek img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain;background:#d9d6cc}.doc-peek span{display:block;margin-top:7px;font-size:.8rem;color:#5a6258}
+.doc-view{width:min(1040px,94vw);max-width:none;max-height:94vh;padding:0;border:0;background:#fffdf7;color:#222a24;overflow:auto}.doc-view::backdrop{background:rgba(23,37,30,.82)}.doc-view img{display:block;width:100%;height:auto;background:#d9d6cc}.doc-view .bar{position:sticky;top:0;z-index:1;display:flex;justify-content:flex-end;padding:8px;background:#17251e}.doc-view button{font:inherit;padding:8px 18px;border:1px solid #d6b981;background:transparent;color:#f5f2e9;cursor:pointer}.doc-view .cap{padding:16px 20px 22px}.doc-view .cap p{margin:0 0 10px}.doc-view .cap a{margin-right:18px}
 @media(max-width:730px){.night li{grid-template-columns:1fr}.archive-transcript .decode div{grid-template-columns:1fr;gap:2px}.archive-scan img{max-height:none}}
 '''
+
+DOC_JS='''<script>(function(){var docs=[].slice.call(document.querySelectorAll('a.doc'));if(!docs.length||!window.HTMLDialogElement)return;
+var peek=document.createElement('div');peek.className='doc-peek';peek.hidden=true;peek.innerHTML='<img alt=""><span>Click to open</span>';document.body.appendChild(peek);var pi=peek.firstChild,timer;
+var dlg=document.createElement('dialog');dlg.className='doc-view';dlg.innerHTML='<div class="bar"><button type="button">Close</button></div><img alt=""><div class="cap"><p></p><a target="_blank" rel="noopener">Open the full-size scan ↗</a><a target="_blank" rel="noopener">National Archives record ↗</a></div>';document.body.appendChild(dlg);var di=dlg.querySelector('img'),dl=dlg.querySelectorAll('.cap a');
+function fill(i,a){i.width=a.dataset.w;i.height=a.dataset.h;i.src=a.dataset.img}
+function hide(){clearTimeout(timer);peek.hidden=true}
+function place(a){fill(pi,a);peek.hidden=false;var r=a.getBoundingClientRect(),w=peek.offsetWidth,h=peek.offsetHeight,x=r.right+14;if(x+w>innerWidth-10)x=Math.max(10,r.left-w-14);if(x<=10&&r.left<w+24)x=innerWidth-w-10;var y=Math.min(Math.max(10,r.top+r.height/2-h/2),innerHeight-h-10);if(x<r.right&&x+w>r.left)y=r.top-h-10>10?r.top-h-10:Math.min(r.bottom+10,innerHeight-h-10);peek.style.left=x+'px';peek.style.top=Math.max(10,y)+'px'}
+docs.forEach(function(a){if(matchMedia('(hover:hover)').matches){a.addEventListener('mouseenter',function(){clearTimeout(timer);timer=setTimeout(function(){place(a)},120)});a.addEventListener('mouseleave',hide)}
+a.setAttribute('aria-haspopup','dialog');a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();hide();fill(di,a);di.alt=a.dataset.alt;dlg.querySelector('.cap p').innerHTML=a.dataset.cap;dl[0].href=a.href;dl[1].href=a.dataset.nara;dlg.showModal();dlg.scrollTop=0})});
+addEventListener('scroll',hide,{passive:true});dlg.querySelector('button').addEventListener('click',function(){dlg.close()});dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()})})();</script>'''
 
 def archive_section():
     entry=scan('morning-report-entry.webp',1390,834,'morning-report-1945-06-22.jpg',
@@ -30,45 +47,44 @@ def archive_section():
     full=scan('morning-report-web.webp',1100,2295,'morning-report-1945-06-22.jpg',
       'The complete one-page Company M, 382nd Infantry morning report for June 22, 1945, handwritten and signed by Captain William G. Procknow',
       '<strong>The whole report.</strong> One handwritten page, signed by Capt. William G. Procknow. National Archives, Record Group 64, June 1945, roll 402.',page(720809679,779))
-    promo=scan('promotion-report-web.webp',1100,1171,'promotion-report-1945-06-05.jpg',
+    promo=doc('Promotion report','promotion-report-web.webp',1100,1171,'promotion-report-1945-06-05.jpg',
       'Part of the June 5, 1945 Company M morning report, listing Knisley Orville F. among privates appointed to the grade of private first class',
       '<strong>June 5, 1945: promoted.</strong> Orville is twelfth on this page. The last lines read “Above 42 EM appointed to grade of Private 1st Class.”',page(720809679,758))
-    sail=scan('sailing-roster-web.webp',1100,827,'sailing-roster-1945-02.jpg',
+    sail=doc('Sailing list','sailing-roster-web.webp',1100,827,'sailing-roster-1945-02.jpg',
       'Top of a February 1945 sailing list from the Fort Lawton Staging Area marked secret, with Knisley, Orville F., Pvt, on line 4',
       '<strong>February 1945: going overseas.</strong> Orville is number 4. To keep the voyage secret, the list gives the ship only as “SE 36” and the destination only as “IRON”.',page(709221688,1083))
-    journal=scan('unit-journal-web.webp',1200,1550,'unit-journal-1945-06-22.jpg',
+    journal=doc('Regiment’s journal, June 22','unit-journal-web.webp',1200,1550,'unit-journal-1945-06-22.jpg',
       'Typed unit journal of the 382nd Infantry for June 22, 1945, with eight timed entries from 0010 to 1650',
       '<strong>The regiment’s journal for June 22, 1945.</strong> The full-size scan also shows the last entries for June 21. National Archives, 96th Infantry Division operations reports.',page(404397618,409))
-    bn21=scan('battalion-journal-june-21-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
+    bn21=doc('Battalion journal, June 21','battalion-journal-june-21-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
       'Typed journal report of Headquarters, 3rd Battalion, 382nd Infantry, vicinity Aragachi, June 21, 1945, 81st day of operations',
       '<strong>June 21, the 81st day.</strong> “There were considerable infiltration attempts during the night. Received sniper fire from flanks and in Aragachi.”',page(404399903,714))
-    bn22=scan('battalion-journal-june-22-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
+    bn22=doc('Battalion journal, June 22','battalion-journal-june-22-web.webp',1100,1236,'battalion-journal-1945-06-21-22.jpg',
       'Typed journal report of Headquarters, 3rd Battalion, 382nd Infantry, vicinity Aragachi, June 22, 1945, 82nd day of operations',
       '<strong>June 22, the 82nd day.</strong> “Received considerable amount of sniper fire from behind the lines both day and night.”',page(404399903,714))
-    fort=scan('fort-thomas-roster-web.webp',1100,574,'fort-thomas-roster-1944-01-05.jpg',
+    fort=doc('Fort Thomas roster','fort-thomas-roster-web.webp',1100,574,'fort-thomas-roster-1944-01-05.jpg',
       'Part of a roster of men reporting to the Fort Thomas, Kentucky reception center on January 5, 1944. Number 12, among men arriving at 11:20 a.m., reads Kinsley, Orville F., 35881648',
       '<strong>January 5, 1944: his first day.</strong> Orville is number 12, one of the men who arrived at 11:20 a.m. The clerk typed “Kinsley,” but the serial number is his.',page(460236106,602))
-    croft=scan('camp-croft-arrival-web.webp',1100,1040,'camp-croft-arrival-1944-01-19.jpg',
+    croft=doc('Camp Croft arrival list','camp-croft-arrival-web.webp',1100,1040,'camp-croft-arrival-1944-01-19.jpg',
       'Part of Special Orders 16, Camp Croft, South Carolina, January 19, 1944. To Company D, 27th Infantry Training Battalion, under Truck Drivers: Knisley, Orville F., 35881648',
       '<strong>January 18, 1944: arriving at Camp Croft.</strong> Orville is under “Truck Drivers” in the right-hand column. He came from Fort Thomas and joined Company D, 27th Infantry Training Battalion.',page(461328010,105))
-    chauf=scan('chauffeur-order-web.webp',1100,469,'chauffeur-order-1944-02-11.jpg',
+    chauf=doc('Chauffeur training order','chauffeur-order-web.webp',1100,469,'chauffeur-order-1944-02-11.jpg',
       'Part of Camp Croft Special Orders 36. Under From Company D, 27th Infantry Training Battalion, Class 48, Chauffeur Training, the third name in the right-hand column is Knisley, Orville F., 35881648',
       '<strong>February 1944: chauffeur training.</strong> Orville is third in the right-hand column, in Class 48. The date is on the first page of the order, which is not shown here.',page(462674133,63))
-    staff=scan('training-staff-list-web.webp',1100,796,'training-staff-list-1944-05-20.jpg',
+    staff=doc('Training staff list','training-staff-list-web.webp',1100,796,'training-staff-list-1944-05-20.jpg',
       'Part of Special Orders 121, Camp Croft, South Carolina, May 20, 1944. Under Pre-Pearl Harbor Fathers, to Company C, 28th Infantry Training Battalion: Knisley, Orville F., 35881648, Pvt, 345',
       '<strong>May 20, 1944: joining the training staff.</strong> Orville is second on the list, moving to Company C, 28th Infantry Training Battalion as “Trainer Cadre Repl,” or replacement.',page(472978603,283)) if SHOW_FATHERS_LIST else ''
     fathers=' on a list headed “Pre-Pearl Harbor Fathers.” That was the wartime term for men who already had children when the country entered the war' if SHOW_FATHERS_LIST else ' there from May 20'
-    stafflink='<a href="#name-records">See the order above ↑</a>' if SHOW_FATHERS_LIST else ''
-    pac=scan('pacific-orders-web.webp',1100,975,'pacific-orders-1944-12-21.jpg',
+    pac=doc('Orders for the Pacific','pacific-orders-web.webp',1100,975,'pacific-orders-1944-12-21.jpg',
       'Part of Special Orders 305, Infantry Replacement Training Center, Camp Croft, South Carolina, December 21, 1944. Line 15 reads Knisely, Orville F., 35881648, Pvt, C 27, 11 days delay, report 8 Jan 45',
       '<strong>December 21, 1944: orders for the Pacific.</strong> Orville is number 15, with 11 days’ leave before he had to be at Fort Ord. Harold R. Taylor is next, at 16. The long diagonal lines are pencil marks across the whole page.',page(577905749,2140))
-    dep=scan('transfer-list-web.webp',1100,1424,'transfer-list-1945-03-27.jpg',
+    dep=doc('Transfer list','transfer-list-web.webp',1100,1424,'transfer-list-1945-03-27.jpg',
       'Page 5 of Transfer List 7, a typed list of privates numbered 194 to 241. The last line reads 241, Knisely, Orville F, 35881648, 345',
       '<strong>March 27, 1945: waiting for a unit.</strong> Orville is number 241, on the last line. His surname is misspelled “Knisely,” but the serial number is his. The date and depot come from the list’s heading page, which is not shown here.',page(714571409,2203))
-    may=scan('company-m-orders-web.webp',1100,800,'company-m-orders-1945-05-01.jpg',
+    may=doc('Company M orders','company-m-orders-web.webp',1100,800,'company-m-orders-1945-05-01.jpg',
       'Part of Special Orders 32, Headquarters 382nd Infantry, May 1, 1945. Under Company M continued, all in grade of private: Knisley, Orville F, 35881648, 345, 345',
       '<strong>May 1, 1945: Company M.</strong> The earliest record found so far that places him in the company. Orville is second from the bottom of the Company M list.',page(719524536,1594))
-    ph=scan('purple-heart-orders-web.webp',1100,1430,'purple-heart-orders-1945-07-03.jpg',
+    ph=doc('The full Purple Heart orders','purple-heart-orders-web.webp',1100,1430,'purple-heart-orders-1945-07-03.jpg',
       'General Orders Number 440, Headquarters 96th Infantry Division, July 3, 1945, Award of the Purple Heart. The last of 42 names is Pfc Orville F. Knisley, 35881648, Inf, 22 Jun 45',
       '<strong>The original order.</strong> General Orders No. 440, page 1. Orville’s is the last name on the page. National Archives, Army General Orders.',page(467276534,104))
     phline=scan('purple-heart-entry.webp',1660,215,'purple-heart-orders-1945-07-03.jpg',
@@ -82,10 +98,6 @@ def archive_section():
       ('“Place of casualty vic. Ozato Okinawa I.”','He was wounded near the village of Ozato, on Okinawa Island.'),
       ('“Dy HMG 504”','His duty was ammunition bearer for the heavy machine guns. The man listed above him was with the 81 mm mortars.'),
       ('“2 EM LWA”','Two enlisted men lightly wounded in action: Orville and Private Mallory, who stayed on duty.')])
-    jr=''.join(row(a,b) for a,b in [
-      ('0010','“A PW (WO) states that 32d Army issued order for all soldiers to infiltrate N in groups of 2 &amp; 3 dressed as civilians. They are to carry hand grenades &amp; destroy important installations on the way.”'),
-      ('1100','“After 82 days of the fiercest fighting in the Pacific, the Okinawa Campaign was declared officially over 21 June 1945.”'),
-      ('1650','“Recd quite a bit of sniper fire behind the lines, coming fr caves &amp; infiltrators that came through the lines last night.”')])
     return f'''<section class="section archive-section" id="original-records"><div class="wrap">
 <p class="eyebrow">From the National Archives</p><h2>The day he was wounded, in his company’s own words.</h2>
 <p class="section-lead">Every Army company filled in a morning report each day. This is Company M’s for June 22, 1945. It names Orville, and it says what happened: “Enemy night infiltration stopped with no change in positions. 2 EM LWA.”{s(21)}</p>
@@ -106,28 +118,24 @@ def archive_section():
 <li><time datetime="1945-06-22T16:50">4:50 p.m.</time><p>The danger has not passed. The battalion reports sniper fire from caves, and from infiltrators who came through the lines during the night.{s(39)}</p></li>
 </ul>
 <p class="archive-note">The report covers the whole day and gives no hour for his wound. Because it lists the two wounded men with the night infiltration, that is most likely when he was hit.</p>
-<div class="archive-feature">{journal}<div class="archive-transcript"><p class="eyebrow">In the regiment’s words</p><h3>Three entries from that day</h3>
-<dl class="decode">{jr}</dl>
-<p class="small">“PW” is a prisoner of war, “fr” is from, and times use the 24-hour clock. The page uses the wartime language of 1945. It does not name Orville.{s(39)}</p></div></div>
-<p style="margin-top:44px">Orville’s own battalion, the 3rd, filed a report every evening. These two cover the day before he was wounded and the day it happened, each running from 6 p.m. to 6 p.m. On June 22 the battalion rated its morale and combat efficiency “excellent.”{s(40)}</p>
-<div class="archive-grid">{bn21}{bn22}</div>
+<p>Journals filed that day, in the wartime language of 1945. They do not name Orville. On June 22 his battalion rated its own morale and combat efficiency “excellent.”{s(39,40)}</p>
+<p class="docs">{journal}{bn21}{bn22}</p>
 <h3 class="subheading" id="purple-heart">His Purple Heart orders</h3>
-<div class="archive-feature">{ph}<div>{phline}<p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p></div></div>
-<h3 class="subheading" id="name-records">More records that name him</h3><div class="doc-grid">{fort}{croft}{chauf}{staff}{pac}{sail}{dep}{may}{promo}</div>
-<p class="archive-note">Eleven other men on this part of the May 1 list were promoted with Orville on June 5. Alphabetical neighbors such as Robert F. King and Harold P. Kornelson appear beside him on both pages.{s(26,29)}</p>
-<p class="archive-note">Four of those eleven, Norbert W. Kaltz, Duane G. Keetch, Gerald R. Kennell and Robert F. King, are also on Orville’s page of the March 27 transfer list. They were on the same list in March, in the same company by May 1, and promoted on the same day in June. Sol A. Kanady, number 196 on the transfer list, is two lines above Orville on the Purple Heart order.{s(25,26,29,38)}</p>
-<p class="archive-note">Number 25 on the same sailing list is Private Harold R. Taylor. He and Orville had been in the same company at Camp Croft, were given new job codes on the same day, and left for the West Coast on the same orders.{s(22,46,47)}</p>
-<h3 class="subheading">Two years, traced through Army paperwork</h3>
+<div class="report-entry" style="max-width:830px">{phline}</div><p style="margin-top:24px">On July 3, 1945, eleven days after he was wounded, Headquarters, 96th Infantry Division issued General Orders No. 440. It awards the Purple Heart “for wounds received in action against the enemy on Okinawa, Ryukyu Islands,” and gives June 22, 1945, as the date of Orville’s wound. The telegram to Edna is dated July 26. Two copies of the order survive at the National Archives.{s(38)}</p><p class="docs">{ph}</p>
+<h3 class="subheading" id="name-records">Two years, traced through Army paperwork</h3>
+<p>Each step below comes from a record that names him. Point to a document to see it, or tap it to open it.</p>
 <div class="archive-route" aria-label="Places named in his records"><span>Fort Thomas, Kentucky</span><span>Camp Croft, South Carolina</span><span>Fort Ord, California (ordered)</span><span>Fort Lawton, Washington</span><span>Saipan (replacement depot)</span><span>Okinawa</span><span>Camp Atterbury, Indiana</span></div>
 <div class="archive-records">
-{rec('January 1944: Fort Thomas to Camp Croft',f'He reported to Fort Thomas, Kentucky, at 11:20 on the morning of January 5. Orders sent him to the infantry training center at Camp Croft, South Carolina, where he joined Company D, 27th Infantry Training Battalion on January 18 as a truck driver. <a href="#name-records">See both pages above ↑</a>{s(23,42)}')}
-{rec('February 1944: chauffeur training',f'On February 13 he moved to Company B with the camp’s chauffeur trainees, as part of Class 48. He had driven a light truck before the war. <a href="#name-records">See the order above ↑</a>{s(24)}')}
+{rec('January 1944: Fort Thomas to Camp Croft',f'He reported to Fort Thomas, Kentucky, at 11:20 on the morning of January 5. Orders sent him to the infantry training center at Camp Croft, South Carolina, where he joined Company D, 27th Infantry Training Battalion on January 18 as a truck driver.{s(23,42)}</p><p class="docs">{fort}{croft}')}
+{rec('February 1944: chauffeur training',f'On February 13 he moved to Company B with the camp’s chauffeur trainees, as part of Class 48. He had driven a light truck before the war.{s(24)}</p><p class="docs">{chauf}')}
 {rec('February 27 to March 5, 1944: a week’s leave',f'He had a seven-day furlough, seven weeks after entering the Army. {link(page(462673132,976),"Leaving ↗")} · {link(page(465614627,529),"Returning ↗")}{s(43)}')}
-{rec('May 1944: assigned to the training staff',f'Camp Croft moved him to the group that replaced its training staff, in Company C, 28th Infantry Training Battalion. The order puts him{fathers}. He stayed at the camp for the rest of the year. {stafflink}{s(44)}')}
+{rec('May 1944: assigned to the training staff',f'Camp Croft moved him to the group that replaced its training staff, in Company C, 28th Infantry Training Battalion. The order puts him{fathers}. He stayed at the camp for the rest of the year.{s(44)}</p><p class="docs">{staff}')}
 {rec('October 1944: two weeks’ leave',f'He began a 14-day furlough on October 2 and was back on duty by October 16. {link(page(570997250,2087),"Leaving ↗")} · {link(page(570997250,2156),"Returning ↗")}{s(45)}')}
-{rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. <a href="#name-records">See the order above ↑</a>{s(47)}')}
-{rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {link(page(714571409,2199),"Order heading ↗")} · <a href="#name-records">See the page naming him ↑</a>{s(25,28)}')}
-{rec('May 1, 1945: Company M',f'Regimental orders list him in Company M. His battalion had received 253 replacements around April 27 and 53 more by May 1. He was most likely one of them. {'<a href="#name-records">See the page above ↑</a>'}{s(26,40)}')}
+{rec('December 1944: orders for the Pacific',f'He was released from Camp Croft on December 22 with 11 days’ leave plus travel time, and told to report to Fort Ord, California, by noon on January 8. The dates would have let him spend Christmas at home. Harold R. Taylor, from the same company, is on the next line of the order.{s(47)}</p><p class="docs">{pac}')}
+{rec('February 1945: going overseas',f'He sailed from the Fort Lawton staging area, near Seattle. To keep the voyage secret, the list gives the ship only as “SE 36” and the destination only as “IRON.” Harold Taylor is on the same list.{s(22,46)}</p><p class="docs">{sail}')}
+{rec('March 27, 1945: replacement depot',f'A transfer list places him with the 23rd Replacement Depot, which had moved to Saipan in February. {s(25,28)}</p><p class="docs">{dep}')}
+{rec('May 1, 1945: Company M',f'Regimental orders list him in Company M. His battalion had received 253 replacements around April 27 and 53 more by May 1. He was most likely one of them. {s(26,40)}</p><p class="docs">{may}')}
+{rec('June 5, 1945: promoted',f'He was one of 42 Company M men made private first class that day. Four of them, Norbert W. Kaltz, Duane G. Keetch, Gerald R. Kennell and Robert F. King, had been on his page of the March transfer list too.{s(25,26,29)}</p><p class="docs">{promo}')}
 </div><p class="archive-note">Most of the 1944 records and some unit reports were read in the National Archives’ computer-made text of the scans, which contains small misreadings. Dates and names were compared between copies where more than one survives. Records from 1945 may still be missing from that text.</p>
 </div></section>'''
 
@@ -171,7 +179,15 @@ def apply_records(h):
     event('Wounded in action on Okinawa',f'<div class="event wounded"><time datetime="1945-06-22">22 Jun 1945</time><span class="node"></span><div class="event-content"><h3>Wounded in action on Okinawa</h3><p>Lightly wounded near Ozato as Company M stopped an enemy night infiltration, and taken to a hospital. {s(21,1,15)} <a href="#original-records">See the report.</a></p></div></div>\n')
     a='<div class="event"><time datetime="1945-07-26">'
     rep(a,ev('3 Jul 1945','1945-07-03','Awarded the Purple Heart','General Orders No. 440, Headquarters, 96th Infantry Division.'+s(38))+a)
-    # Okinawa
+    # Okinawa: the photo is stored with the site, and the map opens from a closed panel
+    a=re.search(r'<img src="https://upload\.wikimedia.*?</div><figcaption>Ruins.*?\(public domain\)\.',h,re.S).group(0)
+    rep(a,'<img src="assets/orville/shuri-castle-1945.jpg" width="800" height="651" loading="lazy" decoding="async" alt="Black-and-white photograph of the ruins of Shuri Castle and the surrounding city in 1945"><figcaption>Ruins of Shuri Castle and the surrounding city, 1945. U.S. Marine Corps photograph 127-GW-642-124370, National Archives, from the copy held by the Okinawa Prefectural Archives.')
+    rep('Shuri Castle ruins, May 1945 — U.S. Navy archival photograph','Shuri Castle ruins, 1945 — U.S. Marine Corps photograph')
+    rep('public-domain image hosted on Wikimedia Commons.','public-domain image, from the copy on Wikimedia Commons.')
+    import orville_map
+    rep('</style>',orville_map.CSS+'</style>')
+    rep('<h3 class="subheading">The 96th Division’s battle history</h3>',orville_map.section(s)+'\n<h3 class="subheading">The 96th Division’s battle history</h3>')
+    rep('</body>',orville_map.JS+DOC_JS+'</body>')
     a=re.search(r'Orville is documented in Company M by May 1, 1945\. Earlier.*?</p>',h).group(0)
     rep(a,f'on March 27 Orville was still at a replacement depot, so he missed the landings on April 1. He most likely joined between about April 27 and May 1. The fighting from May 10 onward came during his time with the company, but these records do not say what he did in each battle.{s(25,26,40)}</p>')
     a=re.search(r'<p><strong>Where his battalion was\.</strong>.*?</p></div>',h,re.S).group(0)

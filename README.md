@@ -20,7 +20,7 @@ python3 src/build.py
 The build also writes `preview/`, which holds the main pages in one file for a quick look. It is not committed.
 
 - `src/original/` has the base pages. `src/build.py` adds the newer sections to them.
-- `src/orville/`, `src/orville_updates.py` and `src/orville_records.py` (the National Archives findings) make the memorial page, `orville-knisley.html`.
+- `src/orville/`, `src/orville_updates.py`, `src/orville_records.py` (the National Archives findings) and `src/orville_map.py` (the campaign map) make the memorial page, `orville-knisley.html`.
 - When the CSS or JavaScript changes, raise the number in `site-v9` everywhere in `src/build.py`, so browsers don't mix old and new files.
 
 ## Publishing
